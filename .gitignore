@@ -1,0 +1,45 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local secrets and environment-specific settings
+.env
+.env.*
+!.env.example
+
+# Local SQLite database and related files
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+
+# Test, coverage, and type-checker output
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Streamlit local configuration/secrets
+.streamlit/secrets.toml
+
+# Common IDE and operating-system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

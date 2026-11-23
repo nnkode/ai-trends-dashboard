@@ -1,0 +1,17 @@
+# Streamlit provides the interactive dashboard interface.
+streamlit>=1.35,<2.0
+
+# Pandas makes it easier to filter and summarize collected records.
+pandas>=2.2,<4.0
+
+# Requests will be used by future source collectors to call HTTP APIs.
+requests>=2.32,<3.0
+
+# Load local development settings from a .env file.
+python-dotenv>=1.0,<2.0
+
+# Parse RSS and Atom feeds for newsletter sources.
+feedparser>=6.0,<7.0
+
+# Run the project's automated checks.
+pytest>=8.0,<10.0
