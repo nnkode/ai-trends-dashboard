@@ -1,7 +1,7 @@
 # Data Intelligence Dashboard
 
 A beginner-friendly Python project for collecting information from GitHub,
-Reddit, YouTube, and newsletters, storing it in SQLite, and exploring it in a
+Hacker News, YouTube, and newsletters, storing it in SQLite, and exploring it in a
 Streamlit dashboard.
 
 The project is being built incrementally. This foundation defines a shared

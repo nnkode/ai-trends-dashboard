@@ -27,10 +27,5 @@ if not DATABASE_PATH.is_absolute():
 # Retain the value for reference by future collectors; credentials remain
 # optional until the corresponding integrations are implemented.
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
-REDDIT_CLIENT_ID = os.getenv("REDDIT_CLIENT_ID", "")
-REDDIT_CLIENT_SECRET = os.getenv("REDDIT_CLIENT_SECRET", "")
-REDDIT_USER_AGENT = os.getenv(
-    "REDDIT_USER_AGENT", "data-intelligence-dashboard/0.1"
-)
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
 GITHUB_SEARCH_TOPIC = os.getenv("GITHUB_SEARCH_TOPIC", "artificial intelligence")

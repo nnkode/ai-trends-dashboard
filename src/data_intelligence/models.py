@@ -2,7 +2,7 @@
 
 Each collector should translate its source-specific response into a
 ``ContentItem``. That gives the database and dashboard one consistent shape
-for GitHub, Reddit, YouTube, and newsletter content.
+for GitHub, Hacker News, YouTube, and newsletter content.
 """
 
 from dataclasses import dataclass
