@@ -1,10 +1,12 @@
 """SQLite connection helpers and database schema initialization."""
 
 import sqlite3
+from datetime import datetime
 from pathlib import Path
-from typing import Optional, Union
+from typing import Iterable, Optional, Union
 
 from config import DATABASE_PATH
+from .models import ContentItem
 
 
 DatabasePath = Union[str, Path]
@@ -87,3 +89,52 @@ def initialize_database(database_path: Optional[DatabasePath] = None) -> Path:
         )
 
     return path
+
+
+def save_content_items(
+    items: Iterable[ContentItem], database_path: Optional[DatabasePath] = None
+) -> int:
+    """Insert or refresh normalized content records and return row count.
+
+    The ``(source, source_id)`` uniqueness rule makes collection repeatable:
+    a repository already seen is updated instead of duplicated.
+    """
+    records = list(items)
+    if not records:
+        return 0
+
+    path = Path(database_path) if database_path is not None else DATABASE_PATH
+    with get_connection(path) as connection:
+        connection.executemany(
+            """
+            INSERT INTO content_items (
+                source, source_id, title, url, published_at, author, summary,
+                content, metadata_json, collected_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(source, source_id) DO UPDATE SET
+                title = excluded.title,
+                url = excluded.url,
+                published_at = excluded.published_at,
+                author = excluded.author,
+                summary = excluded.summary,
+                content = excluded.content,
+                metadata_json = excluded.metadata_json,
+                collected_at = excluded.collected_at
+            """,
+            [
+                (
+                    item.source,
+                    item.source_id,
+                    item.title,
+                    item.url,
+                    item.published_at.isoformat() if item.published_at else None,
+                    item.author,
+                    item.summary,
+                    item.content,
+                    item.metadata_json,
+                    item.collected_at.isoformat(),
+                )
+                for item in records
+            ],
+        )
+    return len(records)

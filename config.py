@@ -33,3 +33,4 @@ REDDIT_USER_AGENT = os.getenv(
     "REDDIT_USER_AGENT", "data-intelligence-dashboard/0.1"
 )
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
+GITHUB_SEARCH_TOPIC = os.getenv("GITHUB_SEARCH_TOPIC", "artificial intelligence")
