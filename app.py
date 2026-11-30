@@ -1,8 +1,35 @@
-"""First Streamlit dashboard milestone for collected intelligence."""
+"""Streamlit dashboard for browsing collected intelligence."""
 
 import streamlit as st
 
-from src.data_intelligence.queries import get_newest_content, get_summary_statistics
+from src.data_intelligence.queries import (
+    get_content_by_source,
+    get_newest_content,
+    get_summary_statistics,
+    search_content,
+)
+
+
+def _get_filtered_content(source_label: str, keyword: str, limit: int):
+    """Use query-layer functions and combine filters in Python when needed."""
+    source_value = {
+        "GitHub": "github",
+        "Hacker News": "hackernews",
+    }.get(source_label)
+
+    if keyword:
+        # The existing search query returns newest-first matches. If a source
+        # was also selected, intersect those results in Python without adding
+        # SQL to the Streamlit app.
+        items = search_content(keyword)
+        if source_value:
+            items = [item for item in items if item["source"] == source_value]
+        return items[:limit]
+
+    if source_value:
+        return get_content_by_source(source_value, limit=limit)
+
+    return get_newest_content(limit=limit)
 
 
 def main() -> None:
@@ -22,8 +49,21 @@ def main() -> None:
         "Hacker News records", records_per_source.get("hackernews", 0)
     )
 
-    # Display only the fields requested for this first dashboard milestone.
-    newest_items = get_newest_content(limit=5)
+    # Sidebar controls affect the table only; the summary metrics stay global.
+    st.sidebar.header("Filters")
+    selected_source = st.sidebar.selectbox(
+        "Source", options=["All", "GitHub", "Hacker News"]
+    )
+    keyword = st.sidebar.text_input(
+        "Keyword search", placeholder="Search title, summary, or content"
+    ).strip()
+    record_limit = st.sidebar.slider(
+        "Number of records", min_value=5, max_value=100, value=5, step=1
+    )
+
+    # Keep the table readable while allowing the selected limit to control its
+    # row count. A source+keyword combination is filtered using both queries.
+    visible_items = _get_filtered_content(selected_source, keyword, record_limit)
     table_rows = [
         {
             "Source": "GitHub" if item["source"] == "github" else "Hacker News",
@@ -31,14 +71,14 @@ def main() -> None:
             "Author": item["author"] or "Unknown",
             "Published date": item["published_at"] or "Unknown",
         }
-        for item in newest_items
+        for item in visible_items
     ]
 
-    st.subheader("5 Newest Records")
+    st.subheader(f"Records ({len(table_rows)} shown)")
     if table_rows:
         st.dataframe(table_rows, hide_index=True)
     else:
-        st.info("No content is available yet. Run the collectors to populate the database.")
+        st.info("No records match the selected filters.")
 
 
 if __name__ == "__main__":
