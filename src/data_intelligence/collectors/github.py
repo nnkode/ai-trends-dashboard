@@ -7,14 +7,14 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from config import GITHUB_SEARCH_TOPIC, GITHUB_TOKEN
+from config import GITHUB_DEFAULT_LIMIT, GITHUB_SEARCH_TOPIC, GITHUB_TOKEN
 from ..database import initialize_database, save_content_items
 from ..models import ContentItem
 
 
 API_URL = "https://api.github.com/search/repositories"
 API_VERSION = "2022-11-28"
-DEFAULT_LIMIT = 20
+DEFAULT_LIMIT = GITHUB_DEFAULT_LIMIT
 MAX_RESULTS = 1000  # GitHub repository search exposes at most 1,000 results.
 REQUEST_TIMEOUT_SECONDS = 20
 

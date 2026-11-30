@@ -29,3 +29,5 @@ if not DATABASE_PATH.is_absolute():
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
 GITHUB_SEARCH_TOPIC = os.getenv("GITHUB_SEARCH_TOPIC", "artificial intelligence")
+GITHUB_DEFAULT_LIMIT = int(os.getenv("GITHUB_DEFAULT_LIMIT", "100"))
+HACKERNEWS_DEFAULT_LIMIT = int(os.getenv("HACKERNEWS_DEFAULT_LIMIT", "100"))

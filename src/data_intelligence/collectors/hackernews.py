@@ -9,6 +9,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 import requests
 
+from config import HACKERNEWS_DEFAULT_LIMIT
 from ..database import initialize_database, save_content_items
 from ..models import ContentItem
 
@@ -16,7 +17,7 @@ from ..models import ContentItem
 API_BASE_URL = "https://hacker-news.firebaseio.com/v0"
 COLLECTION_MODES = ("top", "new")
 DEFAULT_MODE = "top"
-DEFAULT_LIMIT = 20
+DEFAULT_LIMIT = HACKERNEWS_DEFAULT_LIMIT
 REQUEST_TIMEOUT_SECONDS = 20
 MAX_WORKERS = 8
 BATCH_SIZE = 24
