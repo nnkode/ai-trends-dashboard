@@ -53,19 +53,19 @@ def _build_repository_rows(repositories):
 def main() -> None:
     """Render the project title, source metrics, and newest content table."""
     # Use the available width for the overview metrics and content table.
-    st.set_page_config(page_title="Data Intelligence Dashboard", layout="wide")
+    st.set_page_config(page_title="AI Trends Dashboard", layout="wide")
     # Hide developer toolbar options such as Deploy and developer links.
     st.set_option("client.toolbarMode", "minimal")
 
-    st.title("Data Intelligence Dashboard", anchor=False)
+    st.title("AI Trends Dashboard", anchor=False)
     st.subheader("About this Dashboard", anchor=False)
     st.write(
-        "This dashboard brings together AI- and software engineering-related "
-        "content collected from the GitHub REST API and the official Hacker News API. "
-        "The collected records are normalized into a shared format and stored in a "
-        "SQLite database. Use the sidebar filters to explore the dataset, review recent "
-        "content, and find top GitHub repositories. Its scope is intentionally focused "
-        "on AI, machine learning, developer tools, and software engineering topics."
+        "The AI Trends Dashboard aggregates AI, machine learning, developer tools, "
+        "and software engineering content from the GitHub REST API and the official "
+        "Hacker News API. It stores normalized data in SQLite and lets users explore "
+        "recent AI repositories, technology discussions, and emerging trends in one "
+        "place. The dashboard makes it easier to monitor the AI ecosystem without "
+        "manually browsing multiple websites."
     )
     st.divider()
 
