@@ -1,4 +1,4 @@
-# Data Intelligence Dashboard
+# AI Trends Dashboard
 
 A beginner-friendly Python project for collecting information from GitHub,
 Hacker News, YouTube, and newsletters, storing it in SQLite, and exploring it in a
